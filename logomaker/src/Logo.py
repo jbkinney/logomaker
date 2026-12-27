@@ -580,7 +580,7 @@ class Logo:
 
         parameters
         ----------
-        p: (int)
+        p: (int or numpy integer)
             Single position to highlight.
 
         **kwargs:
@@ -592,12 +592,8 @@ class Logo:
         """
 
         # validate p
-        check(isinstance(p, int),
-              'type(p) = %s must be of type int' % type(p))
-
-        # to avoid highlighting positions outside of the logo
-        #check(0 <= p < len(self.df),
-        #      'position p is invalid, must be between 0 and %d' %len(self.df))
+        check(isinstance(p, (int, np.integer)),
+              'type(p) = %s must be an integer' % type(p))
 
         # pass the buck to highlight_position_range
         self.highlight_position_range(pmin=p, pmax=p, **kwargs)
@@ -618,10 +614,10 @@ class Logo:
 
         parameters
         ----------
-        pmin: (int)
+        pmin: (int, float, or numpy integer)
             Lowest position to highlight.
             
-        pmax: (int)
+        pmax: (int, float, or numpy integer)
             Highest position to highlight.
             
         padding: (number >= -0.5)
@@ -657,12 +653,17 @@ class Logo:
         ymin, ymax = self.ax.get_ylim()
 
         # validate pmin
-        check(isinstance(pmin, (float, int)),
+        check(isinstance(pmin, (float, int, np.integer)),
               'type(pmin) = %s must be a number' % type(pmin))
 
         # validate pmax
-        check(isinstance(pmax, (float, int)),
+        check(isinstance(pmax, (float, int, np.integer)),
               'type(pmax) = %s must be a number' % type(pmax))
+
+        if isinstance(pmin, np.integer):
+            pmin = int(pmin)
+        if isinstance(pmax, np.integer):
+            pmax = int(pmax)
 
         # Make sure pmin <= pmax
         check(pmin <= pmax,
